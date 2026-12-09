@@ -958,5 +958,23 @@
       </div>
     </div>
   </footer>
+<script id="catalyst-pageviews">
+  (() => {
+    const allowed = ['https://thecompoundandrews.com', 'https://www.thecompoundandrews.com'];
+    if (!allowed.includes(location.origin) || location.pathname !== '/') return;
+    if (navigator.doNotTrack === '1' || navigator.globalPrivacyControl) return;
+    const record = () => {
+      fetch('https://stats.catalystaisolutions.net/api/traffic/compound', {
+        method: 'POST',
+        mode: 'no-cors',
+        credentials: 'omit',
+        keepalive: true,
+        referrerPolicy: 'strict-origin'
+      }).catch(() => {});
+    };
+    if (document.prerendering) document.addEventListener('prerenderingchange', record, { once: true });
+    else record();
+  })();
+</script>
 </body>
 </html>
